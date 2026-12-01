@@ -3,17 +3,49 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>מרכז הדרכות וידאו | JohnnyTools</title>
-  
-  <meta name="description" content="מדריכי וידאו מעשיים לשימוש בסוויטת סרגלי הכלים JohnnyTools ל-AutoCAD." />
+  <title>JohnnyTools (JTool) | סוויטת אוטומציה ל-AutoCAD - ArchJm</title>
+
+  <!-- Primary SEO -->
+  <meta name="description" content="JohnnyTools (JTool) - מערכת סרגלי כלים ואוטומציה ייעודית ל-AutoCAD מבוססת AutoLISP המקצרת עד כ-70% מזמן השרטוט האדריכלי וההנדסי." />
+  <meta name="keywords" content="JohnnyTools, JTool, AutoCAD Automation, AutoLISP, אוטומציה לאוטוקאד, סרגלי כלים לאוטוקאד, תוסף לאוטוקאד, שרטוט אדריכלי, Johnny Makhoul, ArchJm, ג'וני מחול" />
+  <meta name="author" content="Johnny Makhoul" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://arch-jm.github.io/jtool.html" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:title" content="JohnnyTools (JTool) | סוויטת אוטומציה ל-AutoCAD" />
+  <meta property="og:description" content="מערכת סרגלי כלים ואוטומציה ייעודית ל-AutoCAD מבוססת AutoLISP המקצרת עד כ-70% מזמן השרטוט האדריכלי וההנדסי." />
+  <meta property="og:image" content="https://arch-jm.github.io/assets/Images/JTool.webp" />
+  <meta property="og:url" content="https://arch-jm.github.io/jtool.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ArchJm" />
+  <meta property="og:locale" content="he_IL" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="JohnnyTools (JTool) | סוויטת אוטומציה ל-AutoCAD" />
+  <meta name="twitter:description" content="מערכת סרגלי כלים ואוטומציה ל-AutoCAD המקצרת עד כ-70% מזמן השרטוט האדריכלי וההנדסי." />
+  <meta name="twitter:image" content="https://arch-jm.github.io/assets/Images/JTool.webp" />
+
+  <!-- Favicons & App Manifest -->
+  <meta name="theme-color" content="#121417" />
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/icon/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icon/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/icon/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icon/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon/android-chrome-192x192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/icon/android-chrome-512x512.png" />
+  <link rel="manifest" href="assets/icon/site.webmanifest" />
+  <link rel="shortcut icon" href="assets/icon/favicon.ico" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;700;800&family=Oswald:wght@500;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;700;800&family=Oswald:wght@500;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
   <style>
     body { 
@@ -24,6 +56,25 @@
     .arch-title { font-family: 'Oswald', sans-serif; }
     .mono-code { font-family: 'JetBrains Mono', monospace; }
   </style>
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "JohnnyTools (JTool)",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "Windows",
+    "softwareVersion": "2.4",
+    "url": "https://arch-jm.github.io/jtool.html",
+    "description": "מערכת סרגלי כלים ואוטומציה ייעודית ל-AutoCAD מבוססת AutoLISP המקצרת עד כ-70% מזמן השרטוט האדריכלי וההנדסי.",
+    "author": {
+      "@type": "Person",
+      "name": "Johnny Makhoul",
+      "url": "https://arch-jm.github.io/"
+    }
+  }
+  </script>
 </head>
 <body class="selection:bg-white selection:text-black min-h-screen flex flex-col justify-between">
 
@@ -32,17 +83,22 @@
     <div class="max-w-7xl mx-auto flex justify-between items-center">
       
       <div class="flex items-center gap-3">
-        <a href="jtool.html" class="w-9 h-9 bg-neutral-200 text-neutral-950 font-bold flex items-center justify-center text-sm arch-title tracking-wider">
+        <a href="index.html" class="w-9 h-9 bg-neutral-200 text-neutral-950 font-bold flex items-center justify-center text-sm arch-title tracking-wider">
           JM
         </a>
         <div>
           <span class="text-sm font-bold tracking-wider text-white uppercase block leading-none">JOHNNYTOOLS</span>
-          <span class="text-[10px] text-neutral-400 tracking-widest uppercase block mt-1">Video Training Hub</span>
+          <span class="text-[10px] text-neutral-400 tracking-widest uppercase block mt-1">AutoCAD Automation Engine</span>
         </div>
       </div>
 
-      <nav class="flex items-center gap-5 text-xs text-neutral-300">
-      <!--     <a href="jtool.html" class="hover:text-white transition">חבילות ורישוי</a> -->
+      <nav class="flex items-center gap-6 text-xs text-neutral-300">
+        <a href="#plans" class="hover:text-white transition">הורדה וגרסאות</a>
+        <a href="#comparison" class="hover:text-white transition hidden sm:inline">השוואת גרסאות</a>
+        <a href="tutorials.html" class="hover:text-white transition text-neutral-200 font-semibold flex items-center gap-1">
+          <span>מדריכי וידאו</span>
+          <span class="text-[10px] text-neutral-400">↗</span>
+        </a>
         <a href="index.html" class="border border-[#323942] hover:border-neutral-400 px-3.5 py-1.5 transition flex items-center gap-1.5 text-neutral-200">
           <i class="fas fa-arrow-right text-[10px]"></i>
           <span>חזרה לפורטפוליו</span>
@@ -51,51 +107,202 @@
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-6 sm:px-12 py-10 w-full">
+  <main class="max-w-7xl mx-auto px-6 sm:px-12 w-full">
 
-    <!-- Page Title -->
-    <div class="mb-8 text-right">
-      <span class="text-neutral-400 text-xs tracking-widest uppercase font-semibold block">TRAINING & WORKFLOW</span>
-      <h1 class="text-2xl sm:text-3xl font-extrabold text-white uppercase mt-1">מדריכי וידאו מעשיים לסרגלי הכלים</h1>
-      <p class="text-neutral-400 text-xs font-light mt-1">צפה בשיטות העבודה, הקיצורים והפקודות בסביבת AutoCAD בזמן אמת.</p>
-    </div>
-
-    <!-- Main Theater Player: شاشة العرض الرئيسية الكبيرة -->
-    <section class="bg-[#181b20] border border-[#2a3038] p-4 sm:p-6 rounded-sm mb-12 shadow-2xl">
-      <div class="aspect-video w-full bg-black border border-[#262b32] overflow-hidden rounded-sm mb-4">
-        <iframe id="main-player" 
-                src="https://www.youtube.com/embed/LvKLqYV3XtQ" 
-                class="w-full h-full" 
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                allowfullscreen>
-        </iframe>
+    <!-- Hero Section -->
+    <section class="py-14 sm:py-16 border-b border-[#262b32] text-center max-w-4xl mx-auto">
+      <div class="inline-block bg-[#1c2026] text-neutral-300 border border-[#2e353f] text-[11px] px-3.5 py-1 uppercase tracking-widest font-semibold mb-4">
+        v2.4 Production Ready
       </div>
-
-      <!-- تفاصيل الفيديو المشغل حالياً -->
-      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pt-2">
-        <div class="text-right">
-          <span id="player-num" class="bg-neutral-800 text-neutral-300 text-[10px] px-2 py-0.5 rounded mono-code">שיעור 01 מתוך 12</span>
-          <h2 id="player-title" class="text-lg sm:text-xl font-bold text-white mt-1">הוספת מידות באוטוקאד</h2>
-          <p id="player-cmd" class="text-xs text-neutral-400 mono-code mt-0.5">Quick Dim // SD, SubD</p>
-        </div>
-
-        <a id="player-yt-link" 
-           href="https://www.youtube.com/watch?v=LvKLqYV3XtQ" 
-           target="_blank" 
-           class="whitespace-nowrap bg-[#22272f] hover:bg-[#2c333d] border border-neutral-700 text-white text-xs px-4 py-2 rounded-sm transition flex items-center gap-2">
-          <i class="fab fa-youtube text-red-500"></i>
-          <span>פתיחה ישירה ב-YouTube</span>
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-white uppercase leading-tight tracking-tight mb-5">
+        שרטוט מהיר, מדויק ואוטומטי <br/>
+        <span class="text-neutral-400 font-light">חיסכון של עד 70% בזמן העבודה ב-AutoCAD</span>
+      </h1>
+      <p class="text-neutral-300 text-xs sm:text-sm font-light leading-relaxed max-w-2xl mx-auto mb-8">
+        מערכת סרגלי כלים ייעודית מבוססת AutoLISP המיועדת למשרדי אדריכלות, הנדסה ושרטטים. שליטה מלאה בשרטוט קירות, מעקות, מפלסים דינאמיים, הצללות וחישובי כמויות.
+      </p>
+      <div class="flex justify-center items-center">
+        <a href="#plans" class="bg-white text-black font-bold px-8 py-3.5 text-xs uppercase tracking-wider hover:bg-neutral-200 transition">
+          הורדת החבילה
         </a>
       </div>
     </section>
 
-    <!-- Playlist Grid: قائمة جميع الدروس الـ 12 بوضوح كامل -->
-    <section>
-      <div class="mb-6 text-right">
-        <h3 class="text-base font-bold text-white uppercase">כל סרטוני ההדרכה (12)</h3>
+    <!-- Download Cards (Interactive Free vs Pro) -->
+    <section id="plans" class="py-14 border-b border-[#262b32]">
+      <div class="mb-10 text-center">
+        <span class="text-neutral-400 text-xs tracking-widest uppercase font-semibold block">EDITIONS</span>
+        <h2 class="text-2xl font-bold text-white uppercase mt-1">בחר את החבילה המתאימה לך</h2>
       </div>
 
-      <div id="lessons-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        
+        <!-- כרטיס גרסה חינמית (Free Kit) -->
+        <div id="card-free" onclick="selectPlan('free')" class="cursor-pointer bg-[#16181d] border border-[#262b32] p-8 flex flex-col justify-between rounded-sm relative transition-all duration-300 hover:border-neutral-500">
+          <div id="badge-free" class="hidden absolute -top-3 right-6 bg-white text-black text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 shadow">
+            החבילה הנבחרת
+          </div>
+          <div>
+            <div class="flex justify-between items-center mb-4">
+              <span class="text-xs text-neutral-400 uppercase tracking-widest font-semibold">Starter Kit</span>
+              <span class="bg-blue-950/70 text-blue-300 text-[10px] px-2 py-0.5 border border-blue-900 rounded-sm">FREE</span>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-2">JohnnyTools Free</h3>
+            <p class="text-xs text-neutral-400 leading-relaxed font-light mb-6">
+              גרסת בסיס הכוללת סרגל כלים אחד לשרטוט קירות בסיסי, כלי מפלסים ומעקב שעות עבודה.
+            </p>
+            <div class="relative aspect-square max-w-[190px] mx-auto mb-6 bg-black/40 border border-[#22262d] p-3 flex items-center justify-center">
+              <img src="assets/Images/JTool-free.png" alt="JohnnyTools Free" class="max-h-full object-contain" />
+            </div>
+          </div>
+          <a href="https://github.com/Arch-Jm/Arch-Jm.github.io/releases/latest/download/JTool_Free.exe" 
+             download 
+             class="w-full bg-[#1e2329] border border-[#323942] hover:border-neutral-300 text-white text-xs font-semibold py-3 uppercase tracking-wider text-center transition flex items-center justify-center gap-2">
+            <i class="fas fa-download text-[11px]"></i>
+            <span>הורדה בחינם (Free Kit)</span>
+          </a>
+        </div>
+
+        <!-- כרטיס גרסת פרו (PRO) -->
+        <div id="card-pro" onclick="selectPlan('pro')" class="cursor-pointer bg-[#181b20] border-2 border-white p-8 flex flex-col justify-between rounded-sm relative transition-all duration-300 shadow-xl">
+          <div id="badge-pro" class="absolute -top-3 right-6 bg-white text-black text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 shadow">
+            החבילה הנבחרת
+          </div>
+          <div>
+            <div class="flex justify-between items-center mb-4">
+              <span class="text-xs text-neutral-400 uppercase tracking-widest font-semibold">Professional Suite</span>
+              <span class="bg-amber-950/60 text-amber-300 text-[10px] px-2 py-0.5 border border-amber-900 rounded-sm">PRO</span>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-2">JohnnyTools PRO</h3>
+            <p class="text-xs text-neutral-400 leading-relaxed font-light mb-6">
+              המערכת המלאה הכוללת 11 סרגלי כלים, שכפול בלוקים חכם, חישובי שטחים, פיתוח שטח והצללות.
+            </p>
+            <div class="relative aspect-square max-w-[190px] mx-auto mb-6 bg-black/40 border border-[#22262d] p-3 flex items-center justify-center">
+              <img src="assets/Images/JTool.webp" alt="JohnnyTools Pro" class="max-h-full object-contain" />
+            </div>
+          </div>
+          <a href="https://github.com/Arch-Jm/Arch-Jm.github.io/releases/latest/download/JTool.exe" 
+             download 
+             class="w-full bg-white hover:bg-neutral-200 text-black text-xs font-bold py-3 uppercase tracking-wider text-center transition flex items-center justify-center gap-2">
+            <i class="fas fa-crown text-[11px]"></i>
+            <span>הורדת PRO (הפעלה באישור אישי)</span>
+          </a>
+          <p class="text-[11px] text-neutral-500 text-center mt-2.5">
+            גישה והארכת שימוש מתבצעות ידנית בפנייה ישירה במייל: ArchJM.Auto@Gmail.com
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Detailed Comparison Table -->
+    <section id="comparison" class="py-14">
+      <div class="mb-10 text-right">
+        <span class="text-neutral-400 text-xs tracking-widest uppercase font-semibold block">MATRIX</span>
+        <h2 class="text-2xl font-bold text-white uppercase mt-1">השוואת גרסאות מלאה — PRO מול Free</h2>
+      </div>
+
+      <div class="border border-[#262b32] bg-[#16181d] overflow-x-auto rounded-sm">
+        <table class="w-full text-right text-xs">
+          <thead>
+            <tr class="border-b border-[#262b32] bg-[#121417] text-neutral-400 uppercase">
+              <th class="p-4 font-semibold">כלי / קטגוריה באוטוקאד</th>
+              <th class="p-4 font-semibold text-center w-1/4">גרסת Free (סרגל אחד)</th>
+              <th class="p-4 font-semibold text-center w-1/4 bg-white/5 text-white">גרסת PRO (11 סרגלים)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#262b32] text-neutral-300">
+            <tr>
+              <td class="p-4">
+                <span class="font-bold text-white block">כלים כלליים ותבניות</span>
+                <span class="mono-code text-[10px] text-neutral-500">RE, FL, JFixFont, TMP, SSK, JVID</span>
+              </td>
+              <td class="p-4 text-center text-neutral-400">בסיסי (RE, FL, FontFix)</td>
+              <td class="p-4 text-center font-semibold text-white bg-white/5">מלא + Smart Sketch ותבניות</td>
+            </tr>
+            <tr>
+              <td class="p-4">
+                <span class="font-bold text-white block">שרטוט אדריכלי (Architectural)</span>
+                <span class="mono-code text-[10px] text-neutral-500">DW, Stair (SS), Railing (Rail)</span>
+              </td>
+              <td class="p-4 text-center text-neutral-400">שרטוט קירות בלבד (DW)</td>
+              <td class="p-4 text-center font-semibold text-white bg-white/5">קירות + מדרגות + מעקות</td>
+            </tr>
+            <tr>
+              <td class="p-4">
+                <span class="font-bold text-white block">ניהול בלוקים (Block Tools)</span>
+                <span class="mono-code text-[10px] text-neutral-500">JohnnyInsert, DUPBLK</span>
+              </td>
+              <td class="p-4 text-center text-neutral-400">הוספת בלוקים בלבד</td>
+              <td class="p-4 text-center font-semibold text-white bg-white/5">הוספה + שכפול חכם (DUPBLK)</td>
+            </tr>
+            <tr>
+              <td class="p-4">
+                <span class="font-bold text-white block">כלי מפלסים (Level Tools)</span>
+                <span class="mono-code text-[10px] text-neutral-500">LV, ABS, REST</span>
+              </td>
+              <td class="p-4 text-center text-emerald-400"><i class="fas fa-check"></i></td>
+              <td class="p-4 text-center text-emerald-400 bg-white/5"><i class="fas fa-check"></i></td>
+            </tr>
+            <tr>
+              <td class="p-4">
+                <span class="font-bold text-white block">מעקב שעות עבודה (Work Log)</span>
+                <span class="mono-code text-[10px] text-neutral-500">Check In, Check Out, Show Log</span>
+              </td>
+              <td class="p-4 text-center text-emerald-400"><i class="fas fa-check"></i></td>
+              <td class="p-4 text-center text-emerald-400 bg-white/5"><i class="fas fa-check"></i></td>
+            </tr>
+            <tr>
+              <td class="p-4">
+                <span class="font-bold text-white block">כלי מידות מהירים (DIM Tools)</span>
+                <span class="mono-code text-[10px] text-neutral-500">Quick Dim (SD), SUB Dim (SubD)</span>
+              </td>
+              <td class="p-4 text-center text-neutral-600"><i class="fas fa-times"></i></td>
+              <td class="p-4 text-center text-emerald-400 bg-white/5"><i class="fas fa-check"></i></td>
+            </tr>
+            <tr>
+              <td class="p-4">
+                <span class="font-bold text-white block">שליטה וניהול האצ'ים והצללות (Hatch Tools)</span>
+                <span class="mono-code text-[10px] text-neutral-500">HF, HR, HB, HB-All, PL60, CL, CH</span>
+              </td>
+              <td class="p-4 text-center text-neutral-600"><i class="fas fa-times"></i></td>
+              <td class="p-4 text-center text-emerald-400 bg-white/5"><i class="fas fa-check"></i></td>
+            </tr>
+            <tr>
+              <td class="p-4">
+                <span class="font-bold text-white block">מספור אוטומטי וסידור בלוקים (Number Tools)</span>
+                <span class="mono-code text-[10px] text-neutral-500">JNUM, Dcir, JNMDRW, JJ, JNumBlk</span>
+              </td>
+              <td class="p-4 text-center text-neutral-600"><i class="fas fa-times"></i></td>
+              <td class="p-4 text-center text-emerald-400 bg-white/5"><i class="fas fa-check"></i></td>
+            </tr>
+            <tr>
+              <td class="p-4">
+                <span class="font-bold text-white block">פיתוח שטח ושיפועים (Landscaping)</span>
+                <span class="mono-code text-[10px] text-neutral-500">INC_ATT, SLOPE_AUTO, CALC_REL/ABS</span>
+              </td>
+              <td class="p-4 text-center text-neutral-600"><i class="fas fa-times"></i></td>
+              <td class="p-4 text-center text-emerald-400 bg-white/5"><i class="fas fa-check"></i></td>
+            </tr>
+            <tr>
+              <td class="p-4">
+                <span class="font-bold text-white block">רישוי, חישוב שטחים וכמויות (Permitting)</span>
+                <span class="mono-code text-[10px] text-neutral-500">CA, CLN, AT, AT2, AutoArea, CountBlocks</span>
+              </td>
+              <td class="p-4 text-center text-neutral-600"><i class="fas fa-times"></i></td>
+              <td class="p-4 text-center text-emerald-400 bg-white/5"><i class="fas fa-check"></i></td>
+            </tr>
+            <tr>
+              <td class="p-4">
+                <span class="font-bold text-white block">קווי עזר לחתכים וחזיתות (XLines & Guidelines)</span>
+                <span class="mono-code text-[10px] text-neutral-500">XL-Ref, XL-Vert, XL-AutoBuilding, GLC, GLE</span>
+              </td>
+              <td class="p-4 text-center text-neutral-600"><i class="fas fa-times"></i></td>
+              <td class="p-4 text-center text-emerald-400 bg-white/5"><i class="fas fa-check"></i></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
   </main>
@@ -104,7 +311,7 @@
   <footer class="border-t border-[#262b32] bg-[#0e1012] py-8 px-6 sm:px-12 text-xs text-neutral-400">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
       <div class="flex items-center gap-5">
-        <a href="https://www.youtube.com/@J-CAD" target="_blank" class="hover:text-white transition">ערוץ YouTube הרשמי</a>
+        <a href="https://www.youtube.com/@J-CAD" target="_blank" class="hover:text-white transition">ערוץ YouTube</a>
         <a href="https://github.com/Arch-Jm" target="_blank" class="hover:text-white transition">GitHub Repo</a>
         <span class="text-neutral-700">|</span>
         <a href="mailto:ArchJM.Auto@Gmail.com" class="text-neutral-200 hover:text-white transition font-medium">ArchJM.Auto@Gmail.com</a>
@@ -113,69 +320,38 @@
     </div>
   </footer>
 
+  <!-- Email Quick Action -->
+  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ArchJM.Auto@Gmail.com&su=%D7%A4%D7%A0%D7%99%D7%99%D7%94+%D7%9C%D7%94%D7%A4%D7%A2%D7%9C%D7%AA+JohnnyTools+PRO" 
+     target="_blank" 
+     rel="noopener noreferrer"
+     aria-label="הפעלה ותמיכה במייל"
+     class="fixed bottom-6 left-6 z-40 bg-white hover:bg-neutral-200 text-black p-3.5 rounded-full shadow-2xl flex items-center gap-2 group transition-all">
+    <i class="fas fa-envelope text-lg"></i>
+    <span class="text-xs font-bold max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-xs transition-all duration-300 ease-in-out">הפעלה ותמיכה במייל</span>
+  </a>
+
+  <!-- سكربت تفاعلية الباقات -->
   <script>
-    const lessons = [
-      { id: "LvKLqYV3XtQ", title: "הוספת מידות באוטוקאד", cmd: "Quick Dim // SD, SubD" },
-      { id: "O8Wgv_L6OVw", title: "מפלסים דינאמי", cmd: "Dynamic Levels // LV, ABS, REST" },
-      { id: "dUwaJYFJULk", title: "הוספת בלוקים דינאמי", cmd: "Dynamic Block Insert // JohnnyInsert" },
-      { id: "6FbOdbXm2cE", title: "שרטוט קירות מתקדם", cmd: "Draw Wall // DW Engine" },
-      { id: "g_EvJHXV87o", title: "שרטוט מעקות ומדרגות", cmd: "Railing & Stairs // SS, Rail" },
-      { id: "qnIv6H00uNc", title: "שליטה וניהול האצ'ים", cmd: "Hatch Tools // HF, HR, HB, PL60" },
-      { id: "hgEBhoC7utE", title: "מספור אוטומטי באוטוקאד", cmd: "Auto Numbering // JNUM, Dcir" },
-      { id: "h3z1UrHtDTI", title: "מפלסים ושיפועים בפיתוח שטח", cmd: "Landscaping & Slopes // SLOPE_AUTO" },
-      { id: "UXjtDrW8u14", title: "חישוב שטחים אוטומטי", cmd: "Area Calculation // AutoArea, CA" },
-      { id: "sQgVk99IW0Y", title: "ספירת בלוקים ודוח כמויות", cmd: "Block Count // CountBlocks" },
-      { id: "v-7t8rk1oV0", title: "קווי עזר לחזיתות וחתכים", cmd: "Helper Lines // XL-Ref, GLC" },
-      { id: "vWy8qoaJYpU", title: "מעקב שעות עבודה", cmd: "Work Log // Check In, Check Out" }
-    ];
+    function selectPlan(plan) {
+      const cardFree = document.getElementById('card-free');
+      const cardPro = document.getElementById('card-pro');
+      const badgeFree = document.getElementById('badge-free');
+      const badgePro = document.getElementById('badge-pro');
 
-    let currentActiveIdx = 0;
+      if (plan === 'free') {
+        cardFree.className = "cursor-pointer bg-[#181b20] border-2 border-white p-8 flex flex-col justify-between rounded-sm relative transition-all duration-300 shadow-xl";
+        badgeFree.classList.remove('hidden');
 
-    function renderLessons() {
-      const grid = document.getElementById('lessons-grid');
-      grid.innerHTML = '';
+        cardPro.className = "cursor-pointer bg-[#16181d] border border-[#262b32] p-8 flex flex-col justify-between rounded-sm relative transition-all duration-300 hover:border-neutral-500";
+        badgePro.classList.add('hidden');
+      } else {
+        cardPro.className = "cursor-pointer bg-[#181b20] border-2 border-white p-8 flex flex-col justify-between rounded-sm relative transition-all duration-300 shadow-xl";
+        badgePro.classList.remove('hidden');
 
-      lessons.forEach((lesson, index) => {
-        const card = document.createElement('div');
-        const isActive = index === currentActiveIdx;
-        card.className = `cursor-pointer border p-3 rounded-sm transition flex gap-3.5 items-center ${
-          isActive ? 'bg-[#22272f] border-white' : 'bg-[#16181d] border-[#262b32] hover:border-neutral-500'
-        }`;
-        
-        card.innerHTML = `
-          <div class="relative w-28 aspect-video bg-black flex-shrink-0 border border-[#22262d] overflow-hidden rounded-sm">
-            <img src="https://img.youtube.com/vi/${lesson.id}/mqdefault.jpg" alt="${lesson.title}" class="w-full h-full object-cover" />
-            <span class="absolute bottom-1 right-1 bg-black/80 text-[9px] mono-code text-white px-1 rounded">
-              ${index + 1 < 10 ? '0' + (index + 1) : index + 1}
-            </span>
-          </div>
-          <div class="text-right overflow-hidden flex-1">
-            <h4 class="text-xs font-bold ${isActive ? 'text-white' : 'text-neutral-300'} truncate">${lesson.title}</h4>
-            <p class="text-[10px] text-neutral-400 mono-code truncate mt-0.5">${lesson.cmd}</p>
-          </div>
-        `;
-
-        card.onclick = () => selectLesson(index);
-        grid.appendChild(card);
-      });
+        cardFree.className = "cursor-pointer bg-[#16181d] border border-[#262b32] p-8 flex flex-col justify-between rounded-sm relative transition-all duration-300 hover:border-neutral-500";
+        badgeFree.classList.add('hidden');
+      }
     }
-
-    function selectLesson(index) {
-      currentActiveIdx = index;
-      const lesson = lessons[index];
-      
-      document.getElementById('main-player').src = `https://www.youtube.com/embed/${lesson.id}?autoplay=1`;
-      document.getElementById('player-title').innerText = lesson.title;
-      document.getElementById('player-cmd').innerText = lesson.cmd;
-      document.getElementById('player-num').innerText = `שיעור ${index + 1 < 10 ? '0' + (index + 1) : index + 1} מתוך 12`;
-      document.getElementById('player-yt-link').href = `https://www.youtube.com/watch?v=${lesson.id}`;
-
-      // تمرير ناعم للأعلى إلى المشغل الرئيسي
-      window.scrollTo({ top: 120, behavior: 'smooth' });
-      renderLessons();
-    }
-
-    renderLessons();
   </script>
 </body>
 </html>

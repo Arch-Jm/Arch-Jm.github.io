@@ -119,7 +119,7 @@
         <span class="text-neutral-400 font-light text-2xl sm:text-3xl block mt-2">כלי אוטומציה פנימיים שפיתחתי לייעול השרטוט האדריכלי</span>
       </h1>
       <p class="text-neutral-300 text-xs sm:text-sm font-light leading-relaxed max-w-2xl mx-auto mb-8">
-        אוסף של 11 סרגלי כלים ייעודיים ב-AutoLISP שנבנו מתוך צורך יומיומי בעבודה על תוכניות עבודה וגרמושקות — במטרה לצמצם משימות חוזרות, לשמור על אחידות שכבות ומידות, ולהפחית טעויות לפני הגשה לוועדות.
+        אוסף סרגלי כלים ייעודיים ב-AutoLISP שנבנו מתוך צורך יומיומי בעבודה על תוכניות עבודה וגרמושקות — במטרה לצמצם משימות חוזרות, לשמור על אחידות שכבות ומידות, ולהפחית טעויות לפני הגשה לוועדות.
       </p>
       <div class="flex flex-wrap justify-center items-center gap-3">
         <a href="tutorials.html" class="bg-white text-black font-bold px-7 py-3 text-xs tracking-wider hover:bg-neutral-200 transition flex items-center gap-2">
@@ -143,20 +143,20 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
-        <!-- Card 1: Permitting & Areas -->
+        <!-- Card 1: Permitting, Areas & Quantities -->
         <div class="bg-[#16181d] border border-[#262b32] p-6 rounded-sm flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-3">
-              <span class="text-[10px] uppercase tracking-widest text-neutral-400 font-semibold">01 / PERMITTING</span>
+              <span class="text-[10px] uppercase tracking-widest text-neutral-400 font-semibold">01 / PERMITTING &amp; QUANTITIES</span>
               <i class="fas fa-vector-square text-neutral-500 text-sm"></i>
             </div>
-            <h3 class="text-lg font-bold text-white mb-2">רישוי, חישובי שטחים וכמויות</h3>
+            <h3 class="text-lg font-bold text-white mb-2">רישוי, חישובי שטחים וכמויות חיפוי</h3>
             <p class="text-xs text-neutral-300 leading-relaxed font-light mb-4">
-              אוטומציה לחישובי שטחים, יצירת פוליגונים נקיים לגרמושקות, וספירת בלוקים אוטומטית להפקת טבלאות כמויות ללא ספירה ידנית.
+              חישובי שטחים ובדיקת פוליגונים לגרמושקות, ספירת בלוקים אוטומטית, וכן מחשבון כמויות חיפוי קירות הכולל קיזוז פתחים והפקת טבלת סיכום בעברית (ברוטו/נטו).
             </p>
           </div>
           <div class="pt-3 border-t border-[#22272f] flex items-center justify-between gap-2">
-            <span class="mono-code text-[10px] text-neutral-400">CA, CLN, AT, AT2, AutoArea, CountBlocks</span>
+            <span class="mono-code text-[10px] text-neutral-400">CA, AT, AutoArea, CountBlocks, JT, JTOPEN, JTTABLE</span>
             <a href="tutorials.html" class="text-[11px] text-neutral-300 hover:text-white whitespace-nowrap transition">הדגמה ↗</a>
           </div>
         </div>
@@ -168,13 +168,13 @@
               <span class="text-[10px] uppercase tracking-widest text-neutral-400 font-semibold">02 / DRAFTING &amp; DIM</span>
               <i class="fas fa-ruler-combined text-neutral-500 text-sm"></i>
             </div>
-            <h3 class="text-lg font-bold text-white mb-2">שרטוט אדריכלי ומידות מהירות</h3>
+            <h3 class="text-lg font-bold text-white mb-2">שרטוט אדריכלי, מידות וכיתוב עברי</h3>
             <p class="text-xs text-neutral-300 leading-relaxed font-light mb-4">
-              מנוע שרטוט קירות, מדרגות ומעקות בשכבות קבועות, יחד עם כלי מידות מהירים המזהים שכבות נבחרות ומסדרים שרשראות מידות באופן אחיד.
+              שרטוט קירות, מדרגות ומעקות בשכבות קבועות, כלי מידות מהירים המזהים שכבות נבחרות, ופקודת MultiLeader אנוטטיבי בעברית (SHX) לתיאורים נקיים בתוכניות.
             </p>
           </div>
           <div class="pt-3 border-t border-[#22272f] flex items-center justify-between gap-2">
-            <span class="mono-code text-[10px] text-neutral-400">DW, Stair (SS), Rail, Quick Dim (SD), SubD</span>
+            <span class="mono-code text-[10px] text-neutral-400">DW, Stair (SS), Rail, SD, SubD, ML</span>
             <a href="tutorials.html" class="text-[11px] text-neutral-300 hover:text-white whitespace-nowrap transition">הדגמה ↗</a>
           </div>
         </div>
@@ -188,11 +188,11 @@
             </div>
             <h3 class="text-lg font-bold text-white mb-2">מפלסים, פיתוח שטח וקווי עזר לחתכים</h3>
             <p class="text-xs text-neutral-300 leading-relaxed font-light mb-4">
-              הצבת מפלסים דינאמיים (יחסיים ואבסולוטיים), חישוב שיפועי פיתוח שטח, והקרנת קווי עזר מהתוכנית לבניית חזיתות וחתכים במהירות.
+              הצבת מפלסים דינאמיים, חישוב שיפועי פיתוח שטח והמרת מפלסים יחסיים/אבסולוטיים, והקרנת קווי עזר מהתוכנית לבניית חזיתות וחתכים במהירות.
             </p>
           </div>
           <div class="pt-3 border-t border-[#22272f] flex items-center justify-between gap-2">
-            <span class="mono-code text-[10px] text-neutral-400">LV, ABS, REST, SLOPE_AUTO, XL-Ref, GLC</span>
+            <span class="mono-code text-[10px] text-neutral-400">LV, ABS, REST, LI, SL, CRA, CAR, XV, XL, GL</span>
             <a href="tutorials.html" class="text-[11px] text-neutral-300 hover:text-white whitespace-nowrap transition">הדגמה ↗</a>
           </div>
         </div>
@@ -204,30 +204,30 @@
               <span class="text-[10px] uppercase tracking-widest text-neutral-400 font-semibold">04 / STANDARDS &amp; CLEANUP</span>
               <i class="fas fa-sliders-h text-neutral-500 text-sm"></i>
             </div>
-            <h3 class="text-lg font-bold text-white mb-2">בלוקים, האצ'ים, מספור ותיקון פונטים</h3>
+            <h3 class="text-lg font-bold text-white mb-2">בלוקים, האצ'ים, מספור ותיעוד עבודה</h3>
             <p class="text-xs text-neutral-300 leading-relaxed font-light mb-4">
-              הוספה ושכפול חכם של בלוקים, שליטה מהירה בהצללות והאצ'ים, מספור אוטומטי, תיקון פונטים עבריים (JFixFont) ומעקב שעות עבודה בקובץ.
+              הוספה ושכפול חכם של בלוקים, תיקון וסידור האצ'ים, מספור אוטומטי, תיקון פונטים עבריים (JFixFont) וצפייה ביומן שעות העבודה בקובץ.
             </p>
           </div>
           <div class="pt-3 border-t border-[#22272f] flex items-center justify-between gap-2">
-            <span class="mono-code text-[10px] text-neutral-400">JohnnyInsert, DUPBLK, HF, HB, JNUM, JFixFont</span>
+            <span class="mono-code text-[10px] text-neutral-400">JohnnyInsert, DUPBLK, HF, HB, PL60, JNum, JJ, DCir</span>
             <a href="tutorials.html" class="text-[11px] text-neutral-300 hover:text-white whitespace-nowrap transition">הדגמה ↗</a>
           </div>
         </div>
 
       </div>
 
-      <!-- Full 11 Toolbars Reference List -->
+      <!-- Full Toolbars Reference List -->
       <div class="mt-10 border border-[#262b32] bg-[#16181d] rounded-sm overflow-x-auto">
         <div class="px-5 py-3.5 border-b border-[#262b32] bg-[#121417] flex justify-between items-center">
-          <span class="text-xs font-bold text-white">פירוט מלא של 11 סרגלי הכלים והפקודות</span>
+          <span class="text-xs font-bold text-white">פירוט סרגלי הכלים והפקודות העדכניות</span>
           <span class="mono-code text-[10px] text-neutral-500">AutoCAD / AutoLISP</span>
         </div>
         <table class="w-full text-right text-xs">
           <tbody class="divide-y divide-[#22272f] text-neutral-300">
             <tr>
-              <td class="p-3.5 font-semibold text-white w-2/5">כלים כלליים ותבניות</td>
-              <td class="p-3.5 mono-code text-[11px] text-neutral-400">RE, FL, JFixFont, TMP, SSK, JVID</td>
+              <td class="p-3.5 font-semibold text-white w-2/5">כלים כלליים, תבניות ולידר עברי</td>
+              <td class="p-3.5 mono-code text-[11px] text-neutral-400">RE, FL, JFixFont, TMP, SSK, ML</td>
             </tr>
             <tr>
               <td class="p-3.5 font-semibold text-white">שרטוט אדריכלי (Architectural)</td>
@@ -247,27 +247,31 @@
             </tr>
             <tr>
               <td class="p-3.5 font-semibold text-white">שליטה וניהול האצ'ים והצללות (Hatch Tools)</td>
-              <td class="p-3.5 mono-code text-[11px] text-neutral-400">HF, HR, HB, HB-All, PL60, CL, CH</td>
+              <td class="p-3.5 mono-code text-[11px] text-neutral-400">HF, HB, PL60</td>
             </tr>
             <tr>
-              <td class="p-3.5 font-semibold text-white">מספור אוטומטי וסידור בלוקים (Number Tools)</td>
-              <td class="p-3.5 mono-code text-[11px] text-neutral-400">JNUM, Dcir, JNMDRW, JJ, JNumBlk</td>
+              <td class="p-3.5 font-semibold text-white">מספור אוטומטי (Number Tools)</td>
+              <td class="p-3.5 mono-code text-[11px] text-neutral-400">JNum, JJ, DCir</td>
             </tr>
             <tr>
               <td class="p-3.5 font-semibold text-white">פיתוח שטח ושיפועים (Landscaping)</td>
-              <td class="p-3.5 mono-code text-[11px] text-neutral-400">INC_ATT, SLOPE_AUTO, CALC_REL/ABS</td>
+              <td class="p-3.5 mono-code text-[11px] text-neutral-400">LI, SL, CRA, CAR</td>
             </tr>
             <tr>
               <td class="p-3.5 font-semibold text-white">רישוי, חישוב שטחים וכמויות (Permitting)</td>
-              <td class="p-3.5 mono-code text-[11px] text-neutral-400">CA, CLN, AT, AT2, AutoArea, CountBlocks</td>
+              <td class="p-3.5 mono-code text-[11px] text-neutral-400">CA, AT, AutoArea, CountBlocks</td>
             </tr>
             <tr>
-              <td class="p-3.5 font-semibold text-white">קווי עזר לחתכים וחזיתות (XLines &amp; Guidelines)</td>
-              <td class="p-3.5 mono-code text-[11px] text-neutral-400">XL-Ref, XL-Vert, XL-AutoBuilding, GLC, GLE</td>
+              <td class="p-3.5 font-semibold text-white">חישוב כמויות חיפוי קירות (Tile Calculator)</td>
+              <td class="p-3.5 mono-code text-[11px] text-neutral-400">JT, JTOPEN, JTTABLE, JTRESET</td>
             </tr>
             <tr>
-              <td class="p-3.5 font-semibold text-white">מעקב שעות עבודה (Work Log)</td>
-              <td class="p-3.5 mono-code text-[11px] text-neutral-400">Check In, Check Out, Show Log</td>
+              <td class="p-3.5 font-semibold text-white">קווי עזר לחתכים וחזיתות (Helper Lines)</td>
+              <td class="p-3.5 mono-code text-[11px] text-neutral-400">XV, XL, GL</td>
+            </tr>
+            <tr>
+              <td class="p-3.5 font-semibold text-white">יומן שעות עבודה (Work Log)</td>
+              <td class="p-3.5 mono-code text-[11px] text-neutral-400">JohnnyShow</td>
             </tr>
           </tbody>
         </table>

@@ -31,6 +31,7 @@
     #canvas-container {
       position: fixed; inset: 0; width: 100%; height: 100%;
       cursor: grab;
+      touch-action: none;
     }
     #canvas-container:active { cursor: grabbing; }
 
@@ -3873,24 +3874,49 @@
       let isDragging = false, dragMode = 'orbit', lastX = 0, lastY = 0;
       const dom = renderer.domElement;
 
+      const activePointers = new Map();
+      let lastPinchDist = 0;
       dom.addEventListener('contextmenu', e => e.preventDefault());
       dom.addEventListener('pointerdown', e => {
-        isDragging = true;
-        dragMode = (e.button === 2 || e.shiftKey) ? 'pan' : 'orbit';
-        lastX = e.clientX; lastY = e.clientY;
-        dom.setPointerCapture(e.pointerId);
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (activePointers.size === 1) {
+          isDragging = true;
+          dragMode = (e.button === 2 || e.shiftKey) ? 'pan' : 'orbit';
+          lastX = e.clientX; lastY = e.clientY;
+        } else if (activePointers.size === 2) {
+          isDragging = false;
+          const pts = Array.from(activePointers.values());
+          lastPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        }
+        try { dom.setPointerCapture(e.pointerId); } catch (_) {}
       });
       dom.addEventListener('pointermove', e => {
+        if (!activePointers.has(e.pointerId)) return;
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        // Two-finger pinch-to-zoom on touchscreens
+        if (activePointers.size === 2) {
+          const pts = Array.from(activePointers.values());
+          const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          if (lastPinchDist > 4 && dist > 4) {
+            const scale = lastPinchDist / dist;
+            camState.desiredSpherical.radius = Math.max(2.6, Math.min(115, camState.desiredSpherical.radius * scale));
+          }
+          lastPinchDist = dist;
+          return;
+        }
+
         if (!isDragging) return;
         const dx = e.clientX - lastX;
         const dy = e.clientY - lastY;
         lastX = e.clientX; lastY = e.clientY;
 
         if (dragMode === 'orbit') {
-          camState.desiredSpherical.theta -= dx * 0.0065;
-          camState.desiredSpherical.phi = Math.max(0.14, Math.min(Math.PI * 0.485, camState.desiredSpherical.phi - dy * 0.0065));
+          const rotSens = IS_MOBILE ? 0.0145 : 0.0095;
+          camState.desiredSpherical.theta -= dx * rotSens;
+          camState.desiredSpherical.phi = Math.max(0.14, Math.min(Math.PI * 0.485, camState.desiredSpherical.phi - dy * rotSens));
         } else {
-          const panSpeed = camState.desiredSpherical.radius * 0.0014;
+          const panSpeed = camState.desiredSpherical.radius * (IS_MOBILE ? 0.0022 : 0.0016);
           const forward = new THREE.Vector3();
           camera.getWorldDirection(forward);
           forward.y = 0; forward.normalize();
@@ -3899,10 +3925,20 @@
           camState.desiredTarget.addScaledVector(forward, dy * panSpeed);
         }
       });
-      dom.addEventListener('pointerup', e => {
-        isDragging = false;
+      function endPointer(e) {
+        activePointers.delete(e.pointerId);
+        if (activePointers.size < 2) lastPinchDist = 0;
+        if (activePointers.size === 1) {
+          const rem = Array.from(activePointers.values())[0];
+          lastX = rem.x; lastY = rem.y;
+          isDragging = true;
+        } else if (activePointers.size === 0) {
+          isDragging = false;
+        }
         try { dom.releasePointerCapture(e.pointerId); } catch (_) {}
-      });
+      }
+      dom.addEventListener('pointerup', endPointer);
+      dom.addEventListener('pointercancel', endPointer);
       dom.addEventListener('wheel', e => {
         e.preventDefault();
         const factor = e.deltaY > 0 ? 1.1 : 0.91;
@@ -5162,8 +5198,8 @@
             camState.desiredSpherical.theta += 0.0032;
           }
 
-          // Smooth camera damping
-          const damp = 0.09;
+          // Frame-rate-independent snappy camera damping
+          const damp = 1 - Math.exp(-(isDragging ? 20 : 11) * dt);
           camState.target.lerp(camState.desiredTarget, damp);
           camState.spherical.radius += (camState.desiredSpherical.radius - camState.spherical.radius) * damp;
           camState.spherical.phi += (camState.desiredSpherical.phi - camState.spherical.phi) * damp;

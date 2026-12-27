@@ -455,6 +455,11 @@
     @media (max-width: 720px) {
       .gr-legend { top: 66px; left: 10px; width: 236px; padding: 10px 11px; }
       .gr-legend-row { font-size: 10.5px; }
+      .brand-card, .icon-btn, .control-panel, .info-card, .gr-legend, .walk-hud, .walk-help-hint {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: rgba(13, 17, 24, 0.92);
+      }
     }
   </style>
 </head>
@@ -674,11 +679,12 @@
 
       const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.08, 600);
       scene.add(camera);
-      const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      const IS_MOBILE = /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && window.innerWidth <= 1024);
+      const renderer = new THREE.WebGLRenderer({ antialias: !IS_MOBILE, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(IS_MOBILE ? Math.min(window.devicePixelRatio || 1, 1.15) : Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.shadowMap.enabled = true;
-      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.shadowMap.type = IS_MOBILE ? THREE.BasicShadowMap : THREE.PCFSoftShadowMap;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.08;
       container.appendChild(renderer.domElement);
@@ -1009,8 +1015,8 @@
 
       const sunLight = new THREE.DirectionalLight(0xffa45b, 2.2);
       sunLight.castShadow = true;
-      sunLight.shadow.mapSize.width = 2048;
-      sunLight.shadow.mapSize.height = 2048;
+      sunLight.shadow.mapSize.width = IS_MOBILE ? 512 : 2048;
+      sunLight.shadow.mapSize.height = IS_MOBILE ? 512 : 2048;
       sunLight.shadow.camera.near = 5;
       sunLight.shadow.camera.far = 160;
       sunLight.shadow.camera.left = -45;
@@ -1027,10 +1033,12 @@
       // Interior & Exterior Warm Architectural Lights (dynamically scaled by time of day)
       const interiorLights = [];
       function addWarmLight(parent, x, y, z, intensity = 1.4, dist = 16) {
-        const pl = new THREE.PointLight(0xffbe6b, intensity, dist, 1.6);
+        // On mobile GPUs, cap dynamic PointLights to keep fragment shader fast (ambient/hemi fills the rest)
+        if (IS_MOBILE && interiorLights.length >= 2) return null;
+        const pl = new THREE.PointLight(0xffbe6b, IS_MOBILE ? intensity * 1.35 : intensity, IS_MOBILE ? dist * 1.4 : dist, 1.6);
         pl.position.set(x, y, z);
         parent.add(pl);
-        interiorLights.push({ light: pl, base: intensity });
+        interiorLights.push({ light: pl, base: IS_MOBILE ? intensity * 1.35 : intensity });
         return pl;
       }
 
@@ -2453,14 +2461,15 @@
           const rows = 5;
           const cellW = len / cols;
           const rowStep = (h - 0.15) / rows;
+          const shelfShadow = !IS_MOBILE;
           // Horizontal shelves
           for (let r = 0; r <= rows; r++) {
-            addBox(sh, len, 0.04, 0.42, mat.whiteWood, 0, 0.12 + r * rowStep, 0);
+            addBox(sh, len, 0.04, 0.42, mat.whiteWood, 0, 0.12 + r * rowStep, 0, shelfShadow, shelfShadow);
           }
           // Vertical dividers
           for (let c = 0; c <= cols; c++) {
             const vx = -len * 0.5 + c * cellW;
-            addBox(sh, 0.04, h, 0.42, mat.whiteWood, vx, h * 0.5, 0);
+            addBox(sh, 0.04, h, 0.42, mat.whiteWood, vx, h * 0.5, 0, shelfShadow, shelfShadow);
           }
           // Realistic rows of individual books (varied heights, thicknesses, depths, leaning books & horizontal stacks!)
           for (let r = 0; r < rows; r++) {
@@ -2488,7 +2497,7 @@
               let curX = cellLeft + (bookRand() < 0.35 ? 0.04 : 0.0);
               const fillLimit = cellLeft + usableW * (styleRoll < 0.35 ? 0.62 : 0.90);
               while (curX < fillLimit - 0.035) {
-                const thick = 0.022 + bookRand() * 0.024;
+                const thick = IS_MOBILE ? (0.062 + bookRand() * 0.048) : (0.022 + bookRand() * 0.024);
                 const bh = 0.18 + bookRand() * 0.115;
                 const bd = 0.19 + bookRand() * 0.06;
                 const bMat = bookSpineMats[Math.floor(bookRand() * bookSpineMats.length)];
@@ -2497,8 +2506,8 @@
                 const tilt = (isLast && bookRand() < 0.45) ? -0.18 : 0;
                 const bk = addBox(sh, thick, bh, bd, bMat, curX + thick * 0.5 + (tilt ? 0.022 : 0), shelfTopY + bh * 0.5, zOff, false, false);
                 if (tilt) bk.rotation.z = tilt;
-                // Subtle cream page edge visible on top of thicker hardcovers
-                if (thick > 0.032 && !tilt) {
+                // Subtle cream page edge visible on top of thicker hardcovers (desktop)
+                if (!IS_MOBILE && thick > 0.032 && !tilt) {
                   addBox(sh, thick * 0.72, 0.005, bd * 0.92, bookPaperMat, curX + thick * 0.5, shelfTopY + bh + 0.002, zOff, false, false);
                 }
                 curX += thick + 0.004;
@@ -3430,13 +3439,16 @@
             [-1.8, -2.6], [-2.5, 4.2], [-5.2, 1.0], [-7.8, -3.1], [-9.2, 5.2],
             [-11.8, -1.2], [-15.2, 4.8], [-17.5, -4.0], [-4.0, 5.8], [-6.8, 2.8]
           ];
+          const lavPerCluster = IS_MOBILE ? 3 : 5;
+          const lavLeaves = IS_MOBILE ? 3 : 5;
+          const lavSpikes = IS_MOBILE ? 3 : 6;
           lavCenters.forEach(([cx, cz]) => {
-            for (let k = 0; k < 5; k++) {
+            for (let k = 0; k < lavPerCluster; k++) {
               const px = cx + (rand() - 0.5) * 2.2;
               const pz = cz + (rand() - 0.5) * 2.0;
               if (!onRoofLawn(px, pz)) continue;
               const grp = new THREE.Group();
-              for (let lb = 0; lb < 5; lb++) {
+              for (let lb = 0; lb < lavLeaves; lb++) {
                 const lf = new THREE.Mesh(bladeGeo, lavLeafMat);
                 const ang = (lb / 5) * Math.PI * 2 + rand() * 0.5;
                 lf.scale.set(0.85, 0.62, 0.85);
@@ -3444,7 +3456,7 @@
                 lf.rotation.set(Math.sin(ang) * 0.55, 0, -Math.cos(ang) * 0.55);
                 grp.add(lf);
               }
-              for (let s = 0; s < 6; s++) {
+              for (let s = 0; s < lavSpikes; s++) {
                 const sp = new THREE.Mesh(spikeGeo, s % 2 === 0 ? lavBloomA : lavBloomB);
                 const ang = (s / 6) * Math.PI * 2 + rand();
                 const rad = 0.05 + rand() * 0.13;
@@ -3457,13 +3469,13 @@
           });
 
           // 2. Ornamental Golden & Olive Fountain Grasses (catching warm sunset light!)
-          for (let i = 0; i < 62; i++) {
+          for (let i = 0; i < (IS_MOBILE ? 24 : 62); i++) {
             const px = -21.5 + rand() * 22.0;
             const pz = -4.8 + rand() * 11.8;
             if (!onRoofLawn(px, pz)) continue;
             const grp = new THREE.Group();
             const gMat = i % 2 === 0 ? grassGold : grassOlv;
-            for (let b = 0; b < 6; b++) {
+            for (let b = 0; b < (IS_MOBILE ? 4 : 6); b++) {
               const bl = new THREE.Mesh(bladeGeo, gMat);
               const ang = (b / 6) * Math.PI * 2 + rand() * 0.5;
               bl.position.set(Math.cos(ang) * 0.07, 0.20, Math.sin(ang) * 0.07);
@@ -3474,13 +3486,13 @@
           }
 
           // 4. Wild Galilean Poppies, Golden Marigolds & White Chamomile Daisies
-          for (let i = 0; i < 55; i++) {
+          for (let i = 0; i < (IS_MOBILE ? 22 : 55); i++) {
             const px = -21.0 + rand() * 21.6;
             const pz = -4.8 + rand() * 11.8;
             if (!onRoofLawn(px, pz)) continue;
             const grp = new THREE.Group();
             const fMat = i % 3 === 0 ? poppyMat : (i % 3 === 1 ? yellowFlw : whiteFlw);
-            for (let f = 0; f < 3; f++) {
+            for (let f = 0; f < (IS_MOBILE ? 2 : 3); f++) {
               const fl = new THREE.Mesh(flowerGeo, fMat);
               fl.position.set((rand() - 0.5) * 0.36, 0.14 + rand() * 0.12, (rand() - 0.5) * 0.36);
               fl.scale.set(1.1, 0.55, 1.1);

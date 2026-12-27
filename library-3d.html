@@ -76,6 +76,7 @@
       font-size: 12px; font-weight: 600;
       cursor: pointer;
       display: inline-flex; align-items: center; gap: 6px;
+      white-space: nowrap;
       transition: all 0.2s ease;
     }
     .icon-btn:hover { background: rgba(251, 146, 60, 0.22); border-color: rgba(251, 146, 60, 0.55); }
@@ -370,11 +371,7 @@
       pointer-events: none; transform: translate(0px, 0px);
     }
 
-    @media (max-width: 768px) {
-      .brand-sub { display: none; }
-      .control-panel { top: 66px; width: 278px; }
-      .info-card { width: calc(100vw - 28px); bottom: 10px; left: 14px; }
-    }
+
 
     /* Green Roof DT 05 Exploded Legend Card */
     .gr-legend {
@@ -452,13 +449,39 @@
       text-align: center;
       flex-shrink: 0;
     }
-    @media (max-width: 720px) {
-      .gr-legend { top: 66px; left: 10px; width: 236px; padding: 10px 11px; }
-      .gr-legend-row { font-size: 10.5px; }
-      .brand-card, .icon-btn, .control-panel, .info-card, .gr-legend, .walk-hud, .walk-help-hint {
+    /* Compact Mobile UI (Portrait & Landscape Phones — keeps ~90% of screen clear for 3D model!) */
+    @media (max-width: 960px), (max-height: 540px) {
+      .top-bar { top: 6px; right: 8px; left: 8px; gap: 5px; }
+      .brand-card { padding: 5px 9px; border-radius: 9px; gap: 6px; max-width: 34vw; }
+      .brand-dot { width: 7px; height: 7px; }
+      .brand-title { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .brand-sub { display: none; }
+      .top-actions { gap: 4px; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
+      .top-actions::-webkit-scrollbar { display: none; }
+      .icon-btn { padding: 5px 8px; font-size: 10.5px; border-radius: 8px; gap: 4px; flex-shrink: 0; }
+      .control-panel { top: 40px; right: 8px; bottom: 8px; width: 242px; padding: 10px; border-radius: 11px; }
+      .info-card {
+        bottom: 8px; left: 8px; width: auto; max-width: 245px;
+        padding: 5px 10px; border-radius: 9px; cursor: pointer;
+      }
+      .info-card .info-header { margin-bottom: 0; gap: 8px; }
+      .info-card .info-title { font-size: 11px; }
+      .info-card .info-elev { font-size: 9.5px; padding: 1px 6px; }
+      .info-card .info-desc, .info-card .info-hint { display: none; }
+      .info-card.expanded { max-width: min(320px, calc(100vw - 16px)); padding: 9px 11px; }
+      .info-card.expanded .info-header { margin-bottom: 5px; }
+      .info-card.expanded .info-desc { display: block; font-size: 10.5px; line-height: 1.4; margin-bottom: 4px; }
+      .gr-legend { top: 40px; left: 8px; width: 210px; padding: 8px 10px; border-radius: 10px; }
+      .gr-legend-title { font-size: 11px; }
+      .gr-legend-row { font-size: 10px; gap: 5px; }
+      #walk-joystick { bottom: 14px; left: 14px; width: 88px; height: 88px; }
+      #walk-joy-knob { width: 36px; height: 36px; }
+      .walk-hud { top: 40px; padding: 4px 8px; font-size: 10.5px; }
+      .walk-help-hint { display: none !important; }
+      .brand-card, .icon-btn, .control-panel, .info-card, .gr-legend, .walk-hud {
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
-        background: rgba(13, 17, 24, 0.92);
+        background: rgba(13, 17, 24, 0.90);
       }
     }
   </style>
@@ -5352,6 +5375,11 @@
         if (hintSpans[1]) hintSpans[1].textContent = isHe ? 'שטח: 657 מ"ר' : 'المساحة: 657 م²';
 
         updateBookReaderUI();
+      }
+
+      const infoCardEl = document.getElementById('info-card');
+      if (infoCardEl) {
+        infoCardEl.addEventListener('click', () => infoCardEl.classList.toggle('expanded'));
       }
 
       document.getElementById('btn-lang').addEventListener('click', () => {

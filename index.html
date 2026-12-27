@@ -189,9 +189,16 @@
         <h4 id="lightbox-album-name" class="text-sm font-bold text-white uppercase tracking-wider"></h4>
         <p id="lightbox-item-title" class="text-xs text-neutral-400 mt-0.5"></p>
       </div>
-      <button id="close-lightbox" class="text-white text-xs bg-neutral-800 border border-neutral-700 px-3.5 py-1.5 hover:bg-neutral-700 transition">
-        סגור [ESC]
-      </button>
+      <div class="flex items-center gap-2">
+        <a id="lightbox-fullscreen" href="library-3d.html" target="_blank" rel="noopener noreferrer"
+           class="hidden text-black text-xs font-semibold bg-white px-3.5 py-1.5 hover:bg-neutral-200 transition flex items-center gap-1.5">
+          <i class="fas fa-expand text-[10px]"></i>
+          <span>מסך מלא ↗</span>
+        </a>
+        <button id="close-lightbox" class="text-white text-xs bg-neutral-800 border border-neutral-700 px-3.5 py-1.5 hover:bg-neutral-700 transition">
+          סגור [ESC]
+        </button>
+      </div>
     </div>
 
     <div class="relative flex items-center justify-center flex-1 my-4 overflow-hidden">
@@ -199,6 +206,15 @@
       <button id="next-img" class="absolute left-2 text-white text-3xl p-3 bg-black/40 hover:bg-black/80 rounded transition z-10">&#10094;</button>
 
       <img id="lightbox-img" src="" alt="" class="max-h-[72vh] max-w-[88vw] object-contain border border-neutral-800 shadow-2xl" />
+      <div id="lightbox-3d-wrap" class="hidden relative w-[88vw] max-w-6xl h-[74vh] bg-[#121417] border border-neutral-700 shadow-2xl overflow-hidden">
+        <div id="lightbox-3d-loader" class="absolute inset-0 flex flex-col items-center justify-center gap-2 text-neutral-300 text-xs pointer-events-none">
+          <i class="fas fa-cube text-2xl text-neutral-400 animate-pulse"></i>
+          <span>טוען מודל 3D אינטראקטיבי...</span>
+        </div>
+        <iframe id="lightbox-3d-frame" src="about:blank" title="מודל 3D אינטראקטיבי"
+                class="relative z-10 w-full h-full border-0"
+                allow="fullscreen"></iframe>
+      </div>
     </div>
 
     <div class="flex flex-col items-center gap-2">
@@ -215,7 +231,9 @@
         category: "פרויקט גמר אדריכלי",
         cover: "assets/Project/FinalProject/Library-img-2.webp",
         desc: "סט תכנון מלא: תוכניות קומתיות, חתכים מפורטים, פרטי בנייה והדמיות חלל.",
+        model3dUrl: "library-3d.html",
         items: [
+          { type: "3d", src: "library-3d.html", thumb: "assets/Project/FinalProject/Library-img-2.webp", tag: "מודל 3D אינטראקטיבי", title: "סיור תלת-ממדי מלא + פיצוץ שכבות גג ירוק (DT 05)" },
           { src: "assets/Project/FinalProject/Library-img-2.webp", tag: "חזית", title: "חזית דרומית - קומפוזיציה וחומריות" },
           { src: "assets/Project/FinalProject/Library-img-1.webp", tag: "הדמיה", title: "כניסה ראשית ומבט רחוב" },
           { src: "assets/Project/FinalProject/Library-img-3.webp", tag: "עיצוב פנים", title: "עיצוב פנים חלל קריאה ועיון" },
@@ -250,21 +268,36 @@
       albums.forEach(album => {
         const card = document.createElement('div');
         card.className = "group cursor-pointer bg-[#16181d] border border-[#262b32] hover:border-neutral-400 transition p-4 flex flex-col justify-between";
+        const has3D = album.items.some(it => it.type === '3d');
+        const imgCount = album.items.filter(it => it.type !== '3d').length;
         card.innerHTML = `
           <div class="relative aspect-[16/9] bg-black border border-[#22262d] overflow-hidden mb-4">
             <img src="${album.cover}" alt="${album.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
             <span class="absolute top-3 right-3 bg-black/80 border border-neutral-700 text-white text-[10px] px-2.5 py-1 uppercase tracking-wider font-semibold">
-              ${album.items.length} שרטוטים והדמיות
+              ${imgCount} שרטוטים והדמיות
             </span>
+            ${has3D ? `
+              <span class="absolute top-3 left-3 bg-white text-black text-[10px] px-2.5 py-1 uppercase tracking-wider font-bold flex items-center gap-1.5 shadow">
+                <i class="fas fa-cube text-[10px]"></i>
+                <span>מודל 3D אינטראקטיבי</span>
+              </span>
+            ` : ''}
           </div>
           <div class="space-y-1.5">
             <span class="text-[11px] text-neutral-400 uppercase tracking-widest block">${album.category}</span>
             <h3 class="text-lg font-bold text-white group-hover:text-neutral-200 transition">${album.title}</h3>
             <p class="text-xs text-neutral-400 font-light leading-relaxed">${album.desc}</p>
           </div>
-          <div class="pt-4 mt-3 border-t border-[#22262d] flex justify-between items-center text-xs">
-            <span class="text-white font-medium group-hover:underline">פתח אלבום פרויקט</span>
-            <span class="text-neutral-400">←</span>
+          <div class="pt-4 mt-3 border-t border-[#22262d] flex justify-between items-center text-xs gap-2">
+            <span class="text-white font-medium group-hover:underline">פתח אלבום פרויקט ←</span>
+            ${has3D && album.model3dUrl ? `
+              <a href="${album.model3dUrl}" target="_blank" rel="noopener noreferrer"
+                 onclick="event.stopPropagation()"
+                 class="bg-[#1e2329] border border-[#323942] hover:border-white text-neutral-200 hover:text-white px-2.5 py-1 text-[11px] font-semibold transition flex items-center gap-1.5">
+                <i class="fas fa-cube text-[10px]"></i>
+                <span>סיור 3D מסך מלא ↗</span>
+              </a>
+            ` : `<span class="text-neutral-400">←</span>`}
           </div>
         `;
         card.onclick = () => openAlbum(album);
@@ -281,22 +314,52 @@
 
     function updateLightbox() {
       const item = currentAlbum.items[currentItemIdx];
+      const imgEl = document.getElementById('lightbox-img');
+      const wrap3d = document.getElementById('lightbox-3d-wrap');
+      const frame3d = document.getElementById('lightbox-3d-frame');
+      const fsBtn = document.getElementById('lightbox-fullscreen');
+
       document.getElementById('lightbox-album-name').innerText = currentAlbum.title;
       document.getElementById('lightbox-item-title').innerText = `${item.tag} ◾ ${item.title}`;
-      document.getElementById('lightbox-img').src = item.src;
       document.getElementById('lightbox-counter').innerText = `${currentItemIdx + 1} מתוך ${currentAlbum.items.length}`;
+
+      if (item.type === '3d') {
+        imgEl.classList.add('hidden');
+        wrap3d.classList.remove('hidden');
+        fsBtn.classList.remove('hidden');
+        fsBtn.href = item.src;
+        if (!frame3d.dataset.loadedSrc || frame3d.dataset.loadedSrc !== item.src) {
+          frame3d.src = item.src;
+          frame3d.dataset.loadedSrc = item.src;
+        }
+      } else {
+        wrap3d.classList.add('hidden');
+        fsBtn.classList.add('hidden');
+        if (frame3d.dataset.loadedSrc) {
+          frame3d.src = 'about:blank';
+          frame3d.dataset.loadedSrc = '';
+        }
+        imgEl.classList.remove('hidden');
+        imgEl.src = item.src;
+      }
 
       const thumbContainer = document.getElementById('lightbox-thumbnails');
       thumbContainer.innerHTML = '';
       currentAlbum.items.forEach((it, idx) => {
-        const thumb = document.createElement('img');
-        thumb.src = it.src;
-        thumb.className = `w-12 h-9 object-cover cursor-pointer border rounded-sm transition ${idx === currentItemIdx ? 'border-white scale-105' : 'border-neutral-700 opacity-50 hover:opacity-100'}`;
-        thumb.onclick = () => {
+        const isActive = idx === currentItemIdx;
+        const btn = document.createElement('div');
+        btn.className = `relative w-14 h-9 cursor-pointer border rounded-sm overflow-hidden flex-shrink-0 transition ${
+          isActive ? 'border-white scale-105' : 'border-neutral-700 opacity-55 hover:opacity-100'
+        }`;
+        btn.innerHTML = `
+          <img src="${it.thumb || it.src}" alt="${it.title}" class="w-full h-full object-cover" />
+          ${it.type === '3d' ? `<span class="absolute inset-0 bg-black/55 flex items-center justify-center text-[10px] font-extrabold text-white tracking-wider">3D</span>` : ''}
+        `;
+        btn.onclick = () => {
           currentItemIdx = idx;
           updateLightbox();
         };
-        thumbContainer.appendChild(thumb);
+        thumbContainer.appendChild(btn);
       });
     }
 
@@ -314,6 +377,11 @@
 
     document.getElementById('close-lightbox').onclick = () => {
       document.getElementById('lightbox').classList.add('hidden');
+      const frame3d = document.getElementById('lightbox-3d-frame');
+      if (frame3d && frame3d.dataset.loadedSrc) {
+        frame3d.src = 'about:blank';
+        frame3d.dataset.loadedSrc = '';
+      }
     };
 
     document.addEventListener('keydown', (e) => {
